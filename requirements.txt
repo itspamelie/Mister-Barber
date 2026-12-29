@@ -1,0 +1,50 @@
+# Requisitos del servidor y despliegue en producción — Mister Barber
+
+## 1. Requisitos de Software
+- PHP >= 8.3 (probado con PHP 8.4)
+- Composer >= 2.7
+- MySQL >= 8.0 (probado con MySQL 8.4 LTS)
+- Node.js >= 20 LTS (para compilación del frontend React + Vite)
+- npm >= 10
+
+## 2. Extensiones de PHP requeridas
+- bcmath
+- ctype
+- curl
+- dom
+- fileinfo
+- filter
+- gd (para manejo de fotografías de barberos)
+- hash
+- intl
+- json
+- mbstring
+- openssl
+- pcre
+- pdo
+- pdo_mysql
+- session
+- tokenizer
+- xml
+- zip
+
+## 3. Configuración inicial de Base de Datos (MySQL)
+CREATE DATABASE mister_barber CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+## 4. Despliegue del Backend (/backend)
+cd backend
+cp .env.example .env
+# Configurar credenciales de MySQL, APP_URL, FRONTEND_URL y CORS_ALLOWED_ORIGINS en .env
+composer install --no-dev --optimize-autoloader
+php artisan key:generate
+php artisan storage:link
+php artisan migrate --force
+php artisan db:seed --force
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
+## 5. Despliegue del Frontend (/frontend)
+cd frontend
+npm install
+npm run build

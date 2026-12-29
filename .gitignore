@@ -1,0 +1,57 @@
+# Documentacion interna y reglas locales
+/README.md
+GEMINI.md
+AGENTS.md
+CLAUDE.md
+.agent/
+.agents/
+.antigravity/
+.gemini/
+
+# Archivos de entorno, llaves y certificados
+.env
+.env.*
+!.env.example
+!/backend/.env.example
+!/frontend/.env.example
+*.key
+*.pem
+*.crt
+*.p12
+
+# Bases de datos, respaldos y datos reales de seeders
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+*.bak
+/backend/database/seeders/data/*.json
+/backend/database/seeders/data/*.csv
+/backend/database/seeders/data/*.xlsx
+
+# Dependencias y compilados
+/backend/vendor/
+/frontend/node_modules/
+/frontend/dist/
+/backend/public/build/
+/backend/public/hot
+/backend/public/storage
+
+# Logs y caches
+*.log
+npm-debug.log*
+/backend/storage/*.key
+/backend/storage/logs/*.log
+/backend/storage/framework/cache/data/*
+/backend/storage/framework/sessions/*
+/backend/storage/framework/views/*
+/backend/bootstrap/cache/*
+!/backend/bootstrap/cache/.gitignore
+/backend/.phpunit.result.cache
+
+# Sistema operativo e IDEs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
